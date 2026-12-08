@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Interactive 3D Scroll Tribute to Sarnath and Emperor Ashoka (Samrat Ashok) — Oasis Infobyte Web Development & Designing Internship Level 2 Task 2." />
+  <title>Sarnath — The Cradle of Dhamma &amp; Emperor Ashoka's Eternal Legacy</title>
+
+  <!-- Google Fonts: Cinzel (Monumental Serif) + Playfair Display + Plus Jakarta Sans (Body Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Three.js r128 (Global build — works seamlessly over both http:// and file:// without CORS module errors) -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+  <script>
+    // Fallback CDN in case jsDelivr is unreachable
+    if (typeof window.THREE === 'undefined') {
+      document.write('<script src="https://unpkg.com/three@0.128.0/build/three.min.js"><\/script>');
+    }
+  </script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <!-- Fixed Top Progress Bar -->
+  <div class="top-progress-track" aria-hidden="true">
+    <div id="scroll-progress-bar" class="top-progress-fill"></div>
+  </div>
+
+  <!-- Top Navigation / Header Bar -->
+  <header class="site-header">
+    <div class="brand-lockup">
+      <span class="chakra-badge" aria-hidden="true">☸</span>
+      <div>
+        <span class="brand-eyebrow">Oasis Infobyte · L2 Task 2</span>
+        <span class="brand-name">Sarnath &amp; Samrat Ashok</span>
+      </div>
+    </div>
+
+    <nav class="header-actions" aria-label="Primary Navigation">
+      <a href="#stage-3d" class="nav-pill">3D Sanctuary</a>
+      <a href="#tribute" class="nav-pill">Tribute</a>
+      <a href="#timeline" class="nav-pill">Timeline</a>
+      <a href="#edict-quote" class="nav-pill">Edict</a>
+      <button id="audio-toggle-btn" class="icon-btn" type="button" aria-pressed="false" title="Toggle ambient temple sound">
+        <span id="audio-icon" aria-hidden="true">🔇</span>
+        <span class="btn-label">Sound Off</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- 3D Scroll Stage -->
+  <section id="stage-3d" class="scroll-stage" aria-label="Interactive 3D Sarnath Assembly">
+    <div class="sticky-viewport">
+      <!-- Three.js WebGL Mount -->
+      <div id="webgl-container" class="webgl-container"></div>
+
+      <!-- Fallback Message if WebGL is unavailable -->
+      <div id="webgl-fallback" class="webgl-fallback" hidden>
+        <p>Interactive 3D view requires WebGL. You can still explore the complete historical tribute below.</p>
+      </div>
+
+      <!-- Interactive 3D Hotspots Layer (projected to screen coordinates in Phase 8-9) -->
+      <div id="hotspots-layer" class="hotspots-layer" aria-live="polite">
+        <button class="hotspot-pin" data-hotspot="dhamek" type="button" aria-label="Inspect Dhamek Stupa">
+          <span class="pin-pulse"></span>
+          <span class="pin-core">1</span>
+          <span class="pin-tag">Dhamek Stupa</span>
+        </button>
+        <button class="hotspot-pin" data-hotspot="pillar" type="button" aria-label="Inspect Ashoka Lion Capital Pillar">
+          <span class="pin-pulse"></span>
+          <span class="pin-core">2</span>
+          <span class="pin-tag">Ashoka Pillar</span>
+        </button>
+        <button class="hotspot-pin" data-hotspot="courtyard" type="button" aria-label="Inspect Monastic Courtyard & Chaukhandi Heritage">
+          <span class="pin-pulse"></span>
+          <span class="pin-core">3</span>
+          <span class="pin-tag">Chaukhandi &amp; Vedika</span>
+        </button>
+        <button class="hotspot-pin" data-hotspot="deerpark" type="button" aria-label="Inspect Deer Park Isipatana">
+          <span class="pin-pulse"></span>
+          <span class="pin-core">4</span>
+          <span class="pin-tag">Deer Park (Isipatana)</span>
+        </button>
+      </div>
+
+      <!-- Hotspot Inspection Modal / Card -->
+      <aside id="hotspot-card" class="hotspot-card" hidden aria-label="Monument Hotspot Details">
+        <button id="hotspot-close" class="hotspot-close" type="button" aria-label="Close details">✕</button>
+        <span id="hotspot-era" class="hotspot-era"></span>
+        <h3 id="hotspot-title"></h3>
+        <p id="hotspot-desc"></p>
+      </aside>
+
+      <!-- Hero Title & Tagline Overlay (fades gently as blueprint rises, remains accessible below) -->
+      <div id="hero-overlay" class="hero-overlay">
+        <p class="hero-kicker">Isipatana · Varanasi · c. 250 BCE – Present</p>
+        <h1 class="hero-title">Sarnath — The Cradle of Dhamma &amp; Emperor Ashoka's Eternal Legacy</h1>
+        <p class="hero-tagline">From an ancient architectural blueprint to the living sanctuary where the Wheel of Law first turned.</p>
+        <div class="hero-cta-row">
+          <button id="begin-journey-btn" class="primary-btn" type="button">
+            <span>Hold or Scroll to Build</span>
+            <span aria-hidden="true">↓</span>
+          </button>
+          <a href="#tribute" class="ghost-btn">Read Full Tribute</a>
+        </div>
+      </div>
+
+      <!-- Phase Narrative HUD Card (Bottom Left) -->
+      <div id="phase-hud" class="phase-hud" aria-live="polite">
+        <div class="phase-meta">
+          <span id="phase-badge" class="phase-badge">Phase 1 / 9</span>
+          <span id="phase-percent" class="phase-percent">0%</span>
+        </div>
+        <h2 id="phase-title" class="phase-title">Sacred Blueprint on the Architect's Desk</h2>
+        <p id="phase-caption" class="phase-caption">Top-down sacred geometry of Sarnath's stupa mandala and Ashokan pillar proportions.</p>
+      </div>
+
+      <!-- 9-Phase Interactive Indicator Pills (Right Rail) -->
+      <aside class="phase-rail" aria-label="9 Assembly Phases">
+        <button class="phase-pill active" data-phase="0" type="button" title="Phase 1: Architectural Blueprint">
+          <span class="pill-dot"></span><span class="pill-text">01 Blueprint</span>
+        </button>
+        <button class="phase-pill" data-phase="1" type="button" title="Phase 2: 3D Wireframe & Plinths">
+          <span class="pill-dot"></span><span class="pill-text">02 Foundation</span>
+        </button>
+        <button class="phase-pill" data-phase="2" type="button" title="Phase 3: Dhamek Stupa Drum">
+          <span class="pill-dot"></span><span class="pill-text">03 Stupa Drum</span>
+        </button>
+        <button class="phase-pill" data-phase="3" type="button" title="Phase 4: Brick Hemisphere Dome">
+          <span class="pill-dot"></span><span class="pill-text">04 Brick Dome</span>
+        </button>
+        <button class="phase-pill" data-phase="4" type="button" title="Phase 5: Ashoka Pillar & Lions">
+          <span class="pill-dot"></span><span class="pill-text">05 Ashoka Pillar</span>
+        </button>
+        <button class="phase-pill" data-phase="5" type="button" title="Phase 6: Courtyard & Bodhi Grove">
+          <span class="pill-dot"></span><span class="pill-text">06 Courtyard</span>
+        </button>
+        <button class="phase-pill" data-phase="6" type="button" title="Phase 7: Golden Hour & Diyas">
+          <span class="pill-dot"></span><span class="pill-text">07 Golden Hour</span>
+        </button>
+        <button class="phase-pill" data-phase="7" type="button" title="Phase 8: Interactive Hotspots">
+          <span class="pill-dot"></span><span class="pill-text">08 Hotspots</span>
+        </button>
+        <button class="phase-pill" data-phase="8" type="button" title="Phase 9: 360° Orbital Showcase">
+          <span class="pill-dot"></span><span class="pill-text">09 360° Orbit</span>
+        </button>
+      </aside>
+
+      <!-- Bottom Interactive Controls Bar -->
+      <div class="controls-bar">
+        <button id="hold-advance-btn" class="control-btn control-primary" type="button" title="Press and hold to advance or accelerate orbit">
+          <span class="hold-ring" aria-hidden="true"></span>
+          <span id="hold-btn-label">Hold to Orbit / Advance</span>
+        </button>
+        <button id="autorotate-btn" class="control-btn" type="button" aria-pressed="false" title="Toggle continuous 360° rotation">
+          <span>⟳ Auto-Rotate</span>
+        </button>
+        <button id="reset-cam-btn" class="control-btn" type="button" title="Reset camera angle and phase view">
+          <span>↺ Reset View</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visual Tribute & Biography -->
+  <main id="tribute" class="parchment-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Sacred Heritage &amp; Biography</span>
+        <h2 class="section-heading">Emperor Ashoka &amp; The Awakening of Sarnath</h2>
+        <p class="section-subtitle">
+          How a Mauryan conqueror renounced warfare after Kalinga and immortalized the Dharma at Isipatana in polished Chunar sandstone.
+        </p>
+      </div>
+
+      <div class="tribute-grid">
+        <!-- Dedicated Visual Tribute Card with Local Ashoka Pillar Image + Dhamek Stupa Dual Showcase -->
+        <figure class="tribute-media-card">
+          <div class="media-frame">
+            <img
+              id="tribute-primary-img"
+              src="./ashoka-pillar-.jpg"
+              alt="The Lion Capital of Ashoka crowned with the 24-spoke Dharmachakra wheel on a fluted lotus base"
+              loading="lazy"
+            />
+            <span class="media-badge">National Emblem Heritage</span>
+          </div>
+          <figcaption class="media-caption">
+            <strong>Lion Capital of Emperor Ashoka (Sarnath Tradition)</strong>
+            <p>
+              Four back-to-back Asiatic lions standing atop a circular abacus bearing the 24-spoke
+              <em>Dharmachakra</em>, horse, bull, elephant, and lion over an inverted bell-shaped lotus.
+            </p>
+          </figcaption>
+
+          <!-- Secondary Wikimedia Commons Dhamek Stupa Card with Automatic Fallback -->
+          <div class="secondary-photo-card">
+            <img
+              id="stupa-commons-img"
+              src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Dhamek_Stupa%2C_Sarnath_01.jpg/960px-Dhamek_Stupa%2C_Sarnath_01.jpg"
+              alt="Dhamek Stupa at Sarnath, Varanasi, built in stone and brick"
+              loading="lazy"
+            />
+            <div class="secondary-caption">
+              <strong>Dhamek Stupa, Sarnath</strong>
+              <span>Wikimedia Commons · CC BY-SA</span>
+            </div>
+          </div>
+        </figure>
+
+        <!-- Rich 4+ Paragraph Biography / Tribute Essay -->
+        <article class="biography-essay">
+          <h3>From Isipatana's Deer Park to the Heart of Indian Civilization</h3>
+
+          <p>
+            Ten kilometers northeast of Varanasi lies <strong>Sarnath</strong>—revered in ancient Pali texts as
+            <em>Isipatana</em> and <em>Migadaya</em> (the Deer Park). Around the 5th century BCE, shortly after attaining
+            enlightenment under the Bodhi tree in Bodh Gaya, Siddhartha Gautama walked here to reunite with his five
+            former ascetic companions. In this tranquil grove, he delivered his first discourse, the
+            <em>Dhammacakkappavattana Sutta</em> ("Setting in Motion the Wheel of Dhamma"), articulating the Four Noble
+            Truths and the Noble Eightfold Path and founding the original monastic Sangha.
+          </p>
+
+          <p>
+            Two centuries later, Sarnath was transformed from a quiet woodland sanctuary into a monumental center of
+            statecraft and spiritual patronage by <strong>Emperor Ashoka the Great</strong> (<em>Samrat Ashok</em>,
+            r. c. 268–232 BCE) of the Maurya Empire. Following the devastating Kalinga War around 261 BCE, Ashoka
+            experienced profound remorse over the human suffering caused by conquest. Embracing non-violence
+            (<em>Ahimsa</em>), compassion, and ethical governance (<em>Dhamma</em>), he redirected imperial craftsmanship
+            from warfare toward creating enduring monuments of peace across the Indian subcontinent.
+          </p>
+
+          <p>
+            Around 250 BCE, Ashoka visited Sarnath and erected a towering monolithic pillar carved from finely grained
+            Chunar sandstone, mirror-polished using Mauryan stone-working mastery. Inscribed with his Schism Edict urging
+            harmony within the monastic order, the pillar was crowned by the celebrated <strong>Lion Capital</strong>—four
+            majestic lions facing the four cardinal directions to proclaim the universal message of Dhamma, anchored upon
+            a lotus bell and an abacus adorned with the 24-spoke <em>Dharmachakra</em>. Alongside it, Ashoka commissioned
+            the earliest brick core of the monumental <strong>Dhamek Stupa</strong> to mark the exact spot of the First
+            Sermon.
+          </p>
+
+          <p>
+            Centuries later during the Gupta period (c. 500 CE), the Dhamek Stupa was encased in intricately carved
+            stone slabs depicting lotus vines, swastika geometry, and floral arabesques, rising nearly 43.6 meters high.
+            Although the ancient monasteries later fell silent and lay buried beneath mounds of earth until 19th- and
+            early 20th-century archaeological excavations, Ashoka's Sarnath pillar re-emerged in 1905 nearly intact. On
+            <strong>26 January 1950</strong>, the Republic of India adopted the Sarnath Lion Capital—paired with the motto
+            <em>Satyameva Jayate</em> ("Truth Alone Triumphs")—as the official <strong>State Emblem of India</strong>,
+            forever uniting Sarnath's ancient moral vision with modern democratic India.
+          </p>
+
+          <div class="key-facts-strip">
+            <div class="fact-item">
+              <span class="fact-value">43.6 m</span>
+              <span class="fact-label">Dhamek Stupa Height</span>
+            </div>
+            <div class="fact-item">
+              <span class="fact-value">c. 250 BCE</span>
+              <span class="fact-label">Ashoka Pillar Erected</span>
+            </div>
+            <div class="fact-item">
+              <span class="fact-value">24 Spokes</span>
+              <span class="fact-label">Dharmachakra Emblem</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <!-- Historical Timeline -->
+  <section id="timeline" class="timeline-section">
+    <div class="container">
+      <div class="section-header light">
+        <span class="section-kicker">Chronicles in Stone &amp; Time</span>
+        <h2 class="section-heading">Milestones of Ashoka &amp; Sarnath</h2>
+        <p class="section-subtitle">
+          Five pivotal eras tracing the evolution of Sarnath from Mauryan imperial patronage to India's national symbol.
+        </p>
+      </div>
+
+      <ol class="timeline-list">
+        <li class="timeline-card">
+          <span class="timeline-year">261 BCE</span>
+          <div class="timeline-body">
+            <h3>The Kalinga Transformation</h3>
+            <p>
+              Witnessing the immense tragedy of the Kalinga campaign, Emperor Ashoka renounces military expansion
+              (<em>Digvijaya</em>) in favor of conquest through righteousness (<em>Dhammavijaya</em>), championing
+              compassion, medical care, and religious tolerance.
+            </p>
+          </div>
+        </li>
+
+        <li class="timeline-card">
+          <span class="timeline-year">c. 250 BCE</span>
+          <div class="timeline-body">
+            <h3>Ashoka's Sarnath Pillar &amp; Schism Edict</h3>
+            <p>
+              Ashoka raises the polished Chunar sandstone pillar topped by the four-lion capital and Dharmachakra at
+              Sarnath, inscribing Brahmi edicts calling for unity, integrity, and peaceful conduct.
+            </p>
+          </div>
+        </li>
+
+        <li class="timeline-card">
+          <span class="timeline-year">c. 500 CE</span>
+          <div class="timeline-body">
+            <h3>Gupta-Era Expansion of Dhamek Stupa</h3>
+            <p>
+              Under the Gupta dynasty, the original Mauryan brick stupa is enlarged into its iconic 43.6-meter
+              cylindrical monument, embellished with eight cardinal niches and finely sculpted stone floral bands.
+            </p>
+          </div>
+        </li>
+
+        <li class="timeline-card">
+          <span class="timeline-year">26 Jan 1950</span>
+          <div class="timeline-body">
+            <h3>Adoption as India's National Emblem</h3>
+            <p>
+              Discovered during F.O. Oertel's 1904–1905 excavation, the Sarnath Lion Capital is formally adopted as the
+              National Emblem of the Republic of India, while its 24-spoke chakra crowns the National Flag.
+            </p>
+          </div>
+        </li>
+
+        <li class="timeline-card">
+          <span class="timeline-year">Today</span>
+          <div class="timeline-body">
+            <h3>Sarnath's Global Heritage</h3>
+            <p>
+              Recognized on the UNESCO World Heritage Tentative List, Sarnath welcomes scholars, pilgrims, and admirers
+              worldwide to its Archaeological Museum, Mulagandha Kuti Vihara, and tranquil Deer Park sanctuary.
+            </p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Notable Quote -->
+  <section id="edict-quote" class="quote-section">
+    <div class="container">
+      <blockquote class="edict-blockquote">
+        <span class="quote-ornament" aria-hidden="true">❝</span>
+        <p class="quote-text">
+          “Whoever honors his own sect and disparages another's purely out of devotion to his own actually injures his own
+          sect all the more. Therefore, concord alone is commendable—that all may listen to and respect each other's Dhamma.”
+        </p>
+        <footer class="quote-attribution">
+          <strong>Emperor Ashoka (Samrat Ashok)</strong>
+          <span>Major Rock Edict XII · c. 257 BCE · Brahmi Inscription on Tolerance &amp; Non-Violence</span>
+        </footer>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <h3>Sarnath &amp; Emperor Ashoka</h3>
+        <p>
+          Interactive 3D tribute project for the Oasis Infobyte Web Development Internship (Level 2, Task 2).
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="#stage-3d">Return to 3D Stage ↑</a>
+        <a href="#tribute">Biography</a>
+        <a href="#timeline">Timeline</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

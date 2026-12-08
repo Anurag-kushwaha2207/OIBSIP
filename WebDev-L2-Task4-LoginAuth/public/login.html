@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — ShieldAuth</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+  <script defer src="/script.js"></script>
+</head>
+<body data-page="login">
+  <div class="ambient-bg" aria-hidden="true"></div>
+
+  <main class="auth-shell">
+    <section class="glass-card">
+      <div class="card-header">
+        <a href="/" class="back-link">← Home</a>
+        <span class="brand-pill">Sign In</span>
+      </div>
+
+      <h1 class="card-title">Welcome Back</h1>
+      <p class="card-subtitle">Sign in to access your protected authentication dashboard.</p>
+
+      <div id="form-alert" class="alert" role="alert" hidden></div>
+
+      <form id="login-form" class="auth-form" novalidate>
+        <div class="field-group">
+          <label for="login-identifier">Username or Email</label>
+          <input
+            id="login-identifier"
+            name="identifier"
+            type="text"
+            autocomplete="username"
+            placeholder="Enter your username or email"
+            required
+          />
+        </div>
+
+        <div class="field-group">
+          <label for="login-password">Password</label>
+          <div class="input-with-toggle">
+            <input
+              id="login-password"
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              placeholder="Enter your password"
+              required
+            />
+            <button
+              type="button"
+              class="toggle-pw-btn"
+              data-target="login-password"
+              aria-label="Show password"
+              aria-pressed="false"
+            >Show</button>
+          </div>
+        </div>
+
+        <button id="login-submit" type="submit" class="btn btn-primary btn-full">
+          <span class="btn-text">Login</span>
+        </button>
+      </form>
+
+      <p class="switch-auth">
+        New here? <a href="/register">Create an account</a>
+      </p>
+    </section>
+  </main>
+</body>
+</html>

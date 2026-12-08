@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Protected Dashboard — ShieldAuth</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+  <script defer src="/script.js"></script>
+</head>
+<body data-page="dashboard">
+  <div class="ambient-bg" aria-hidden="true"></div>
+
+  <header class="dash-topbar">
+    <div class="dash-brand">
+      <span aria-hidden="true">🛡️</span>
+      <div>
+        <strong>ShieldAuth</strong>
+        <span>Protected Session Portal</span>
+      </div>
+    </div>
+
+    <button id="logout-btn" type="button" class="btn btn-danger">
+      Logout
+    </button>
+  </header>
+
+  <main class="dash-container">
+    <section class="glass-card dash-hero">
+      <div class="session-pill">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span>Authenticated Session Active</span>
+      </div>
+      <h1 id="dash-greeting" class="card-title">Loading profile...</h1>
+      <p class="card-subtitle">
+        Your session is active. Only authenticated users can access this dashboard.
+      </p>
+    </section>
+
+    <div class="dash-grid">
+      <!-- Profile Info Card -->
+      <article class="glass-card info-card">
+        <h2>User Profile</h2>
+        <dl class="detail-list">
+          <div class="detail-row">
+            <dt>Full Name</dt>
+            <dd id="profile-name">—</dd>
+          </div>
+          <div class="detail-row">
+            <dt>Username / Email</dt>
+            <dd id="profile-identifier">—</dd>
+          </div>
+          <div class="detail-row">
+            <dt>Session Login Timestamp</dt>
+            <dd id="profile-login-at">—</dd>
+          </div>
+          <div class="detail-row">
+            <dt>Account Created</dt>
+            <dd id="profile-created-at">—</dd>
+          </div>
+        </dl>
+      </article>
+
+      <!-- Security Status Card -->
+      <article class="glass-card info-card security-card">
+        <div class="security-head">
+          <h2>Credential &amp; Session Security</h2>
+          <span class="verified-badge">Protected</span>
+        </div>
+        <dl class="detail-list">
+          <div class="detail-row">
+            <dt>Password Hashing</dt>
+            <dd id="sec-hash" class="mono">—</dd>
+          </div>
+          <div class="detail-row">
+            <dt>Session Mechanism</dt>
+            <dd id="sec-session" class="mono">—</dd>
+          </div>
+          <div class="detail-row">
+            <dt>Active Session ID</dt>
+            <dd id="sec-sid" class="mono">—</dd>
+          </div>
+          <div class="detail-row">
+            <dt>Storage Layer</dt>
+            <dd id="sec-storage" class="mono">—</dd>
+          </div>
+        </dl>
+      </article>
+    </div>
+  </main>
+</body>
+</html>

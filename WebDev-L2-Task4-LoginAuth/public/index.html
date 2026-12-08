@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShieldAuth — Login Authentication System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+  <script defer src="/script.js"></script>
+</head>
+<body data-page="landing">
+  <div class="ambient-bg" aria-hidden="true"></div>
+
+  <main class="auth-shell">
+    <section class="glass-card landing-card">
+      <div class="brand-badge">
+        <span class="shield-icon" aria-hidden="true">🛡️</span>
+        <span>Oasis Infobyte · Level 2 Task 4</span>
+      </div>
+
+      <h1 class="card-title">Authentication Portal</h1>
+      <p class="card-subtitle">
+        Sign in or create an account. Sessions are managed on the server with hashed credentials.
+      </p>
+
+      <div class="feature-chips">
+        <span class="chip">bcrypt 12-Round Hash</span>
+        <span class="chip">HttpOnly Session Cookie</span>
+        <span class="chip">Protected Routes</span>
+      </div>
+
+      <div id="landing-actions" class="cta-stack">
+        <a href="/login" class="btn btn-primary">Sign In to Account</a>
+        <a href="/register" class="btn btn-secondary">Create New Account</a>
+        <a href="/dashboard" class="btn btn-ghost">Protected Dashboard →</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

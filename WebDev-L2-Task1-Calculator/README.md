@@ -1,98 +1,41 @@
+# Calculator & Document Image Capture
 
-  # Design Colorful Calculator
+A React + TypeScript calculator built with Vite for **Oasis Infobyte Web Development & Designing (Level 2, Task 1)**. Alongside standard arithmetic, history tracking, and a customizable weather/clock header, it lets you capture or upload photos of handwritten notes, bills, or paper calculations directly inside the workspace.
 
-  This is a code bundle for Design Colorful Calculator. The original project is available at https://calculater-image-capture.netlify.app/
+Live Demo: https://calculater-image-capture.netlify.app/
 
-  ## Running the code
+## Features
 
-  Run `npm i` to install the dependencies.
+- Standard arithmetic calculations with expression preview and calculation history drawer
+- Camera capture and file upload support to keep reference photos of physical bills or rough work next to your numbers
+- Live date/time widget and city weather display (configurable in `src/app/components/Calculator.tsx`)
+- Responsive interface styled with Tailwind CSS, Radix UI primitives, and Lucide icons
 
-  Run `npm run dev` to start the development server.
-  
-# Colorful Calculator with Document Image Capture
+## Tech Stack
 
-## 📌 Project Overview
+- React 18 + TypeScript
+- Vite 6
+- Tailwind CSS v4
+- Material UI & Radix UI components
 
-This project is a modern, colorful calculator application built using **React, TypeScript, and Vite**.
-Along with standard calculator functionality, this application includes a **unique and practical feature** that allows users to **capture photos of physical documents and upload them as digital files** directly within the app.
-
----
-
-## ✨ Key Features
-
-* 🧮 **Interactive Calculator**
-  Performs basic arithmetic operations with a clean and user-friendly interface.
-
-* 📸 **Physical Document Image Capture**
-  Users can capture images of real-world documents (such as bills, notes, or handwritten calculations) using their device camera.
-
-* 📂 **Image Upload & Storage**
-  Captured document images can be uploaded and stored digitally for future reference.
-
-* 🖼️ **Smart Image Handling**
-  Includes an image fallback system to gracefully handle broken or unavailable images.
-
-* 🎨 **Colorful & Responsive UI**
-  Designed with a modern, visually appealing layout that works smoothly across devices.
-
----
-
-## 🛠️ Tech Stack
-
-* **Frontend:** React + TypeScript
-* **Build Tool:** Vite
-* **Styling:** CSS / Tailwind
-* **Version Control:** Git & GitHub
-
----
-
-## 🚀 Getting Started
-
-### Install dependencies
+## Getting Started
 
 ```bash
+cd WebDev-L2-Task1-Calculator
 npm install
-```
-
-### Run the project locally
-
-```bash
 npm run dev
 ```
 
-Then open your browser and visit:
+Open `http://localhost:5173` in your browser. To create a production bundle:
 
+```bash
+npm run build
 ```
-http://localhost:5173
-https://calculater-image-capture.netlify.app/
-```
 
----
+## Notes
 
-## 📂 Project Use Case
+- To connect live OpenWeather data instead of the default mock weather in the header, open `src/app/components/Calculator.tsx` and update `CITY_NAME` and `API_KEY`.
 
-This calculator is especially useful for:
+## Author
 
-* Students who want to calculate and **save handwritten work**
-* Office users managing **physical bills or documents**
-* Anyone who wants to **digitize paper documents** alongside calculations
-
----
-
-## 📌 Future Enhancements
-
-* OCR support to extract text from captured images
-* Cloud storage integration
-* Advanced scientific calculator features
-
----
-
-## 👤 Author
-
-**Anurag Kushwaha**
-
----
-
-## 📄 License
-
-This project is for educational and personal use.
+Anurag Kushwaha

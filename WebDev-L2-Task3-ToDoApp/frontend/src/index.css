@@ -1,0 +1,136 @@
+/* Basic CSS for To-Do List - Student Project */
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f4f4f9;
+  color: #333;
+  margin: 0;
+  padding: 0;
+}
+
+.container {
+  max-width: 600px;
+  margin: 40px auto;
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+h1 {
+  text-align: center;
+  color: #2c3e50;
+}
+
+.error {
+  background: #ffcccc;
+  color: #cc0000;
+  padding: 10px;
+  border-radius: 5px;
+  margin-bottom: 10px;
+}
+
+/* Form Styles */
+.task-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+.task-form input {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.task-form button {
+  padding: 10px;
+  background-color: #3498db;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.task-form button:hover {
+  background-color: #2980b9;
+}
+
+/* Task List */
+.task-list {
+  list-style: none;
+  padding: 0;
+}
+
+.task-item {
+  border: 1px solid #eee;
+  padding: 15px;
+  margin-bottom: 10px;
+  border-radius: 5px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.task-item.completed {
+  background-color: #e8f8f5;
+  border-color: #a3e4d7;
+}
+
+.task-item.completed h3 {
+  text-decoration: line-through;
+  color: #7f8c8d;
+}
+
+.task-info h3 {
+  margin: 0 0 5px 0;
+}
+
+.task-info p {
+  margin: 0 0 5px 0;
+  color: #555;
+  font-size: 14px;
+}
+
+/* Action buttons */
+.task-actions button {
+  padding: 5px 10px;
+  margin-left: 5px;
+  cursor: pointer;
+  border: 1px solid #ccc;
+  background: #fff;
+  border-radius: 3px;
+}
+
+.task-actions button:hover {
+  background: #f0f0f0;
+}
+
+.delete-btn {
+  background-color: #e74c3c !important;
+  color: white;
+  border: none !important;
+}
+
+.delete-btn:hover {
+  background-color: #c0392b !important;
+}
+
+/* Very simple responsive design */
+@media (max-width: 600px) {
+  .container {
+    margin: 10px;
+    padding: 15px;
+  }
+  
+  .task-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .task-actions {
+    margin-top: 10px;
+  }
+}
